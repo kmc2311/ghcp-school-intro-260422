@@ -1,0 +1,42 @@
+---
+import SectionHeading from "./SectionHeading.astro";
+
+type Props = {
+  id: string;
+  title: string;
+  description: string;
+  points: string[];
+  panelLabel: string;
+};
+
+const { id, title, description, points, panelLabel } = Astro.props;
+---
+
+<section id={id} class="px-6 py-20 sm:px-8 lg:px-12">
+  <div class="mx-auto grid max-w-6xl gap-6 lg:grid-cols-[minmax(0,1.05fr)_minmax(280px,0.95fr)] lg:items-stretch">
+    <div class="y2k-card rounded-[2rem] p-7 sm:p-8">
+      <SectionHeading eyebrow="Location Mood" title={title} description={description} />
+      <ul class="mt-8 grid gap-4 text-base leading-7 text-white/78">
+        {points.map((point: string) => (
+          <li class="rounded-[1.25rem] border border-white/10 bg-white/4 px-5 py-4">{point}</li>
+        ))}
+      </ul>
+    </div>
+
+    <aside class="y2k-card bg-mesh rounded-[2rem] p-7 sm:p-8">
+      <p class="font-['Orbitron'] text-xs uppercase tracking-[0.32em] text-[var(--lime)]">{panelLabel}</p>
+      <div class="mt-6 grid min-h-full content-between gap-8">
+        <div class="rounded-[1.8rem] border border-white/10 bg-black/20 p-5">
+          <p class="text-sm uppercase tracking-[0.28em] text-white/50">Signal 01</p>
+          <p class="mt-3 text-2xl font-semibold text-white">Landscape as Interface</p>
+        </div>
+        <div class="rounded-[1.8rem] border border-white/10 bg-black/25 p-5">
+          <p class="text-sm uppercase tracking-[0.28em] text-white/50">Signal 02</p>
+          <p class="mt-3 text-lg leading-8 text-white/76">
+            都市的なスピード感とは異なる時間の流れを、学びの質感としてページ上に翻訳します。
+          </p>
+        </div>
+      </div>
+    </aside>
+  </div>
+</section>

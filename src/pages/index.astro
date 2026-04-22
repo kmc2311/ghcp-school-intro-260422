@@ -1,0 +1,51 @@
+---
+import AdmissionSection from "../components/AdmissionSection.astro";
+import FeatureSection from "../components/FeatureSection.astro";
+import HeroSection from "../components/HeroSection.astro";
+import LocationSection from "../components/LocationSection.astro";
+import NewsSection from "../components/NewsSection.astro";
+import QuickFactsSection from "../components/QuickFactsSection.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+import StudentLifeSection from "../components/StudentLifeSection.astro";
+import { siteContent } from "../data/siteContent";
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout title={siteContent.meta.title} description={siteContent.meta.description}>
+  <HeroSection {...siteContent.hero} nav={siteContent.nav} />
+  <main>
+    <QuickFactsSection id="about" items={siteContent.stats} />
+    <FeatureSection
+      id="features"
+      title="学びの特徴を、未来的なUIで短く深く見せる"
+      description="正式なカリキュラム情報に差し替えやすいよう、ここでは紹介ページとして必要な切り口をカード化しています。"
+      items={siteContent.features}
+    />
+    <LocationSection
+      id="location"
+      title={siteContent.location.title}
+      description={siteContent.location.description}
+      points={siteContent.location.points}
+      panelLabel={siteContent.location.panelLabel}
+    />
+    <StudentLifeSection
+      id="life"
+      title={siteContent.studentLife.title}
+      description={siteContent.studentLife.description}
+      cards={siteContent.studentLife.cards}
+    />
+    <NewsSection
+      id="news"
+      title="ニュースと実績の差し込み枠も先に用意する"
+      description="オープンキャンパス、作品発表、地域連携など、更新頻度の高い情報をあとから足しやすいセクションです。"
+      items={siteContent.news}
+    />
+    <AdmissionSection
+      id="admission"
+      title={siteContent.admission.title}
+      body={siteContent.admission.body}
+      links={siteContent.admission.links}
+    />
+  </main>
+  <SiteFooter note={siteContent.footer.note} />
+</BaseLayout>
