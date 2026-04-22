@@ -1,0 +1,15 @@
+---
+type Props = {
+  eyebrow: string;
+  title: string;
+  description: string;
+};
+
+const { eyebrow, title, description } = Astro.props;
+---
+
+<div class="max-w-3xl">
+  <p class="font-['Orbitron'] text-xs uppercase tracking-[0.32em] text-[var(--aqua)]">{eyebrow}</p>
+  <h2 class="mt-4 text-4xl font-bold leading-tight text-white sm:text-5xl">{title}</h2>
+  <p class="mt-4 text-base leading-8 text-white/72 sm:text-lg">{description}</p>
+</div>

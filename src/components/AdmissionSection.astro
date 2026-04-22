@@ -1,0 +1,35 @@
+---
+import type { LinkItem } from "../data/siteContent";
+import SectionHeading from "./SectionHeading.astro";
+
+type Props = {
+  id: string;
+  title: string;
+  body: string;
+  links: LinkItem[];
+};
+
+const { id, title, body, links } = Astro.props;
+---
+
+<section id={id} class="px-6 pb-20 pt-20 sm:px-8 lg:px-12">
+  <div class="mx-auto max-w-6xl">
+    <div class="y2k-card rounded-[2rem] px-6 py-8 sm:px-8 sm:py-10">
+      <div class="grid gap-8 lg:grid-cols-[minmax(0,1.2fr)_minmax(260px,0.8fr)] lg:items-center">
+        <SectionHeading eyebrow="Admission Gateway" title={title} description={body} />
+        <div class="grid gap-4">
+          {links.map((link: LinkItem) => (
+            <a
+              class="button-primary rounded-[1.25rem] px-5 py-4 text-center font-semibold text-white transition hover:scale-[1.01]"
+              href={link.href}
+              target={link.external ? "_blank" : undefined}
+              rel={link.external ? "noreferrer" : undefined}
+            >
+              {link.label}
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

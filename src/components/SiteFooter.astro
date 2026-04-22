@@ -1,0 +1,13 @@
+---
+type Props = {
+  note: string;
+};
+
+const { note } = Astro.props;
+---
+
+<footer class="px-6 pb-10 sm:px-8 lg:px-12">
+  <div class="mx-auto max-w-6xl rounded-[1.5rem] border border-white/10 bg-white/4 px-5 py-4 text-sm leading-7 text-white/58">
+    <p>{note}</p>
+  </div>
+</footer>

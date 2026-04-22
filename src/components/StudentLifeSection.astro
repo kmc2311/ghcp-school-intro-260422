@@ -1,0 +1,28 @@
+---
+import type { CardItem } from "../data/siteContent";
+import SectionHeading from "./SectionHeading.astro";
+
+type Props = {
+  id: string;
+  title: string;
+  description: string;
+  cards: CardItem[];
+};
+
+const { id, title, description, cards } = Astro.props;
+---
+
+<section id={id} class="px-6 py-20 sm:px-8 lg:px-12">
+  <div class="mx-auto max-w-6xl">
+    <SectionHeading eyebrow="Student Life" title={title} description={description} />
+    <div class="mt-10 grid gap-5 lg:grid-cols-3">
+      {cards.map((card: CardItem) => (
+        <article class="y2k-card rounded-[1.75rem] p-6">
+          <div class="section-divider"></div>
+          <h3 class="mt-5 text-2xl font-semibold text-white">{card.title}</h3>
+          <p class="mt-4 text-base leading-7 text-white/72">{card.body}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

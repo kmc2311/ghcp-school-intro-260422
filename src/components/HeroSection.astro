@@ -1,0 +1,100 @@
+---
+import type { LinkItem } from "../data/siteContent";
+
+type Props = {
+  eyebrow: string;
+  title: string;
+  lead: string;
+  supporting: string;
+  primaryCta: LinkItem;
+  secondaryCta: LinkItem;
+  nav: LinkItem[];
+};
+
+const { eyebrow, title, lead, supporting, primaryCta, secondaryCta, nav } = Astro.props;
+---
+
+<header class="relative isolate px-6 pb-16 pt-6 sm:px-8 lg:px-12">
+  <div class="mx-auto max-w-6xl">
+    <div class="y2k-card rounded-full px-4 py-3">
+      <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div class="flex items-center gap-3">
+          <span class="inline-flex h-3 w-3 rounded-full bg-[var(--aqua)] shadow-[0_0_18px_rgba(132,246,255,0.8)]"></span>
+          <span class="font-['Orbitron'] text-xs uppercase tracking-[0.4em] text-white/70">
+            School Intro Transmission
+          </span>
+        </div>
+        <nav aria-label="ページ内ナビゲーション" class="flex flex-wrap gap-2 text-sm text-white/72">
+          {nav.map((item: LinkItem) => (
+            <a class="rounded-full border border-white/12 px-3 py-1.5 transition hover:border-white/35 hover:text-white" href={item.href}>
+              {item.label}
+            </a>
+          ))}
+        </nav>
+      </div>
+    </div>
+
+    <div class="relative overflow-hidden rounded-[2rem] border border-white/12 bg-[rgba(4,8,25,0.62)] px-6 py-14 shadow-[0_40px_120px_rgba(4,7,20,0.55)] sm:px-10 lg:mt-8 lg:px-12 lg:py-20">
+      <div class="hero-orb float-slow left-[-50px] top-[80px] h-36 w-36 bg-[radial-gradient(circle,rgba(132,246,255,0.55),transparent_70%)]"></div>
+      <div class="hero-orb pulse-glow right-[5%] top-[10%] h-44 w-44 bg-[radial-gradient(circle,rgba(255,120,198,0.42),transparent_72%)]"></div>
+      <div class="hero-orb float-slow bottom-[-20px] right-[25%] h-28 w-28 bg-[radial-gradient(circle,rgba(222,255,103,0.24),transparent_74%)]"></div>
+
+      <div class="grid gap-10 lg:grid-cols-[minmax(0,1.3fr)_minmax(320px,0.7fr)] lg:items-center">
+        <div class="relative z-10">
+          <span class="pill-label">{eyebrow}</span>
+          <h1 class="chrome-text mt-6 font-['Orbitron'] text-5xl font-extrabold uppercase leading-[0.9] tracking-[0.08em] sm:text-6xl lg:text-7xl">
+            {title}
+          </h1>
+          <p class="mt-6 max-w-2xl text-lg leading-8 text-white/86 sm:text-xl">
+            {lead}
+          </p>
+          <p class="mt-4 max-w-2xl text-base leading-7 text-[var(--text-soft)]">
+            {supporting}
+          </p>
+
+          <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+            <a class="button-primary rounded-full px-6 py-3 text-center font-semibold text-white transition hover:scale-[1.01]" href={primaryCta.href}>
+              {primaryCta.label}
+            </a>
+            <a class="button-secondary rounded-full px-6 py-3 text-center font-semibold text-white/88 transition hover:border-white/40 hover:text-white" href={secondaryCta.href}>
+              {secondaryCta.label}
+            </a>
+          </div>
+        </div>
+
+        <div class="panel-glow relative z-10">
+          <div class="y2k-card bg-mesh rounded-[2rem] p-6 sm:p-7">
+            <div class="flex items-center justify-between border-b border-white/10 pb-4">
+              <div>
+                <p class="font-['Orbitron'] text-xs uppercase tracking-[0.35em] text-[var(--aqua)]">
+                  Y2K MODE
+                </p>
+                <p class="mt-2 text-sm text-white/68">NEON CHROME / CYBER GLITCH</p>
+              </div>
+              <span class="rounded-full border border-white/15 px-3 py-1 text-xs uppercase tracking-[0.28em] text-white/68">
+                Beta Visual
+              </span>
+            </div>
+
+            <div class="mt-6 grid gap-4">
+              <div class="rounded-[1.5rem] border border-white/12 bg-black/20 p-4">
+                <p class="text-xs uppercase tracking-[0.28em] text-white/52">Focus</p>
+                <p class="mt-2 text-xl font-semibold text-white">学び / 地域 / 未来</p>
+              </div>
+              <div class="grid grid-cols-2 gap-4">
+                <div class="rounded-[1.5rem] border border-white/12 bg-white/5 p-4">
+                  <p class="text-xs uppercase tracking-[0.24em] text-white/52">Texture</p>
+                  <p class="mt-2 text-base text-white/84">クローム見出しとグロー</p>
+                </div>
+                <div class="rounded-[1.5rem] border border-white/12 bg-white/5 p-4">
+                  <p class="text-xs uppercase tracking-[0.24em] text-white/52">Layout</p>
+                  <p class="mt-2 text-base text-white/84">1ページで全体像を把握</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
